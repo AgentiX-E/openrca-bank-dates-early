@@ -1,37 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
-
-# ──────────────────────────────────────────────────────
-# OpenRCA Dataset Download Script
-# Repo: openrca-bank-dates-early
-# System: Bank | Slice: dates-early
-# Dates: 2021_03_04, 2021_03_06, 2021_03_07, 2021_03_09, 2021_03_10
-# Raw: ~12 GB | Compressed: ~6 GB
-# ──────────────────────────────────────────────────────
-
-GOOGLE_DRIVE_FOLDER="1wGiEnu4OkWrjPxfx5ZTROnU37-5UDoPM"
-DATASET_ROOT="dataset"
-
-echo "📥 Downloading OpenRCA dataset from Google Drive..."
-echo "   Folder ID: ${GOOGLE_DRIVE_FOLDER}"
-echo "   Target: Bank — dates-early (2021_03_04, 2021_03_06, 2021_03_07, 2021_03_09, 2021_03_10)"
-
-# Install gdown if missing
+# Thin wrapper — delegates to selective Python downloader
 pip3 install --quiet gdown
-
-# Download entire OpenRCA dataset (68 GB total, filtered after)
-gdown --folder "${GOOGLE_DRIVE_FOLDER}" --no-cookies \
-      -O "${DATASET_ROOT}/" \
-      --continue
-
-echo ""
-echo "📂 Filtering to keep only target dates..."
-python3 scripts/filter-dates.py
-
-# Report size
-echo ""
-echo "📊 Dataset size after filtering:"
-du -sh "${DATASET_ROOT}/" 2>/dev/null || true
-
-echo ""
-echo "✅ Download + filter complete for bank-early"
+python3 scripts/download-dataset.py \
+    "1wGiEnu4OkWrjPxfx5ZTROnU37-5UDoPM" \
+    "Bank" \
+    "" \
+    2021_03_04 2021_03_06 2021_03_07 2021_03_09 2021_03_10

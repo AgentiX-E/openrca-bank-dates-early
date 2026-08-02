@@ -15,7 +15,7 @@ permissions:
 jobs:
   cache:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 240
     env:
       SYSTEM: Bank
       SLICE_KEY: bank-early

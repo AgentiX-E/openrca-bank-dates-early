@@ -20,9 +20,9 @@ echo "   Target: Bank — dates-early (2021_03_04, 2021_03_06, 2021_03_07, 2021_
 pip3 install --quiet gdown
 
 # Download entire OpenRCA dataset (68 GB total, filtered after)
-gdown --folder "${GOOGLE_DRIVE_FOLDER}" \
+gdown --folder "${GOOGLE_DRIVE_FOLDER}" --no-cookies \
       -O "${DATASET_ROOT}/" \
-      --remaining-ok
+      --continue
 
 echo ""
 echo "📂 Filtering to keep only target dates..."

@@ -28,7 +28,7 @@ jobs:
         id: dataset-cache-restore
         with:
           path: dataset/
-          key: bank-early-v1
+          key: bank-early-v3
 
       # ── 2. Download + filter on cache miss or force ──
       - name: Download and filter dataset

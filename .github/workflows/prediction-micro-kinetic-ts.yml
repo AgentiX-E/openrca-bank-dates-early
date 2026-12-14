@@ -28,7 +28,7 @@ jobs:
         id: dataset-cache
         with:
           path: dataset/
-          key: bank-early-v1
+          key: bank-early-v3
 
       # ── 2. Download dataset on cache miss ──
       - name: Download dataset from Google Drive
